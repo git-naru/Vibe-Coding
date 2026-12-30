@@ -1,0 +1,4 @@
+.cache/
+config.json
+tests/
+simc*/

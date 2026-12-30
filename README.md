@@ -71,3 +71,7 @@ python3 apps/pfd-flow-viewer/build.py /tmp/pfd-flow-app.html --sample /path/samp
 
 - 스킬: 스크립트 컴파일, 추출 CLI 로드, 가상 예제 뷰어 `--strict` 빌드(물질수지 검사 포함)
 - HTML 앱: 빌드 후 예시 데이터 삽입 확인(`apps/pfd-flow-viewer/check_build.py`), 페이지 스크립트 `node --check` 문법 검사
+
+## 와우 장비 데미지 비교
+
+`apps/wow-gear-sim/` — PFD와 별개인 개인용 앱입니다. 월드 오브 워크래프트: 한밤 캐릭터를 불러와 칸별 아이템을 바꿨을 때 1인·5인 데미지 변화를 SimulationCraft로 계산합니다. 실행 방법은 [`apps/wow-gear-sim/README.md`](apps/wow-gear-sim/README.md)에 있습니다.

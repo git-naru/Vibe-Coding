@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>와우 장비 데미지 비교</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <form id="search">
+    <select id="region" aria-label="지역"><option value="kr">한국</option><option value="us">미국</option><option value="eu">유럽</option><option value="tw">대만</option></select>
+    <input id="realm" list="realms" placeholder="서버 (예: 아즈샤라)" aria-label="서버" autocomplete="off" required>
+    <datalist id="realms"></datalist>
+    <input id="name" placeholder="캐릭터 이름" aria-label="캐릭터 이름" autocomplete="off" required>
+    <button class="primary">조회</button>
+  </form>
+  <button type="button" id="open-import">SimC 문자열</button>
+  <button type="button" id="open-settings">설정</button>
+</header>
+<p id="notice" class="notice" role="status" hidden></p>
+
+<section id="welcome" class="welcome">
+  <h1>어떤 아이템이 데미지를 더 올려줄까?</h1>
+  <p>서버와 캐릭터 이름을 입력하면 장착 아이템, 특성, 외형과 함께 1인·5인 데미지를 계산합니다. 장비 칸을 누르면 바꿔 낄 아이템을 비교할 수 있습니다.</p>
+  <button type="button" id="sample">가상 캐릭터로 둘러보기</button>
+</section>
+
+<main id="sheet" hidden>
+  <section class="summary">
+    <div class="who"><h1 id="who-name"></h1><p id="who-sub"></p><p id="who-src"></p></div>
+    <div id="dps" class="dps"></div>
+  </section>
+  <div class="simbar">
+    <span id="sim-state" aria-live="polite"></span>
+    <progress id="sim-progress" max="1" value="0" hidden></progress>
+    <button type="button" id="sim-cancel" hidden>중지</button>
+    <span class="spacer"></span>
+    <label>정밀도 <select id="precision"><option value="fast">빠름 (±0.4%)</option><option value="normal" selected>보통 (±0.2%)</option><option value="high">정밀 (±0.1%)</option></select></label>
+    <label>전투 시간 <select id="fight"><option value="180">3분</option><option value="300" selected>5분</option><option value="420">7분</option></select></label>
+    <label><input type="checkbox" id="buffs" checked> 공격대 버프</label>
+  </div>
+  <div id="changes" class="changes" hidden></div>
+  <section class="doll" aria-label="장비">
+    <div id="col-left" class="col"></div>
+    <figure id="look"></figure>
+    <div id="col-right" class="col right"></div>
+    <div id="col-weapon" class="weapons"></div>
+  </section>
+  <section class="talents">
+    <h2>특성 <small id="hero-name"></small></h2>
+    <button type="button" id="copy-talents">특성 코드 복사</button>
+    <div id="trees" class="trees"></div>
+  </section>
+</main>
+
+<aside id="drawer" aria-label="아이템 선택" hidden>
+  <div class="drawer-head">
+    <h2 id="drawer-title"></h2>
+    <button type="button" id="drawer-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="filters">
+    <label>아이템 레벨 <select id="f-ilvl"></select></label>
+    <label id="f-craft-label">제작 능력치 <select id="f-craft"></select></label>
+    <label>출처 <select id="f-group"></select></label>
+    <input id="f-text" type="search" placeholder="아이템·우두머리 찾기" aria-label="아이템 찾기">
+  </div>
+  <div class="actions">
+    <button type="button" id="compare-all" class="primary"></button>
+    <label>정렬 <select id="f-sort"><option value="1">1인 데미지</option><option value="5">5인 데미지</option><option value="sum">1인+5인 상승률</option></select></label>
+  </div>
+  <p id="drawer-note"></p>
+  <ul id="items"></ul>
+</aside>
+
+<dialog id="dlg-import">
+  <form method="dialog">
+    <h2>SimC 문자열 붙여넣기</h2>
+    <p>게임에 Simulationcraft 애드온을 설치하고 채팅창에 <code>/simc</code>를 입력한 뒤 나온 내용을 모두 복사해 붙여 넣으세요. 지금 낀 장비가 가장 정확하게 들어오고, 가방 아이템도 비교 목록에 나옵니다.</p>
+    <textarea id="import-text" rows="12" spellcheck="false" aria-label="SimC 문자열"></textarea>
+    <div class="row"><button value="ok" class="primary">불러오기</button><button value="cancel" formnovalidate>취소</button></div>
+  </form>
+</dialog>
+<dialog id="dlg-settings">
+  <form method="dialog">
+    <h2>설정</h2>
+    <p id="set-simc"></p>
+    <label class="block">SimulationCraft 실행 파일(simc.exe) 위치<input id="set-path" placeholder="예: C:\simc\simc.exe" autocomplete="off"></label>
+    <p id="set-bliz"></p>
+    <label class="block">블리자드 API Client ID<input id="set-id" autocomplete="off"></label>
+    <label class="block">블리자드 API Client Secret<input id="set-secret" type="password" autocomplete="off"></label>
+    <p class="hint">키는 develop.battle.net에서 무료로 만들고, 이 컴퓨터의 config.json에만 저장됩니다. 비워 두면 지금 값을 그대로 씁니다.</p>
+    <div class="row"><button value="ok" class="primary">저장</button><button value="cancel" formnovalidate>취소</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

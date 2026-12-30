@@ -9,6 +9,7 @@ PFD(Mass Balance 포함)로 공정 흐름도·Equipment List를 만들고, 프�
 - 앱(`apps/pfd-flow-viewer/app.html`)은 한 파일이다. 주변 코드의 밀도·이름 짓기·주석 습관을 따른다. 화면 문구는 한국어.
 - 기능을 바꾸면 README와 data-schema(형식이 바뀌면)를 함께 고친다.
 - `app.html`의 핵심 로직(1~3절 읽기, 10절 Equipment List, 11절 설비비, 12절 투자비)을 바꾸면 `core/pfdcore`의 같은 함수도 고친다. `core/tests`의 대조 테스트가 앱 코드를 직접 돌려 비교하므로, 앱만 고치면 CI가 실패한다.
+- `apps/wow-gear-sim`은 PFD와 무관한 별도 앱(와우 장비 데미지 비교)이다. 규칙과 구조는 그 폴더의 README를 본다. 실제 플레이어의 캐릭터 이름을 예제·테스트에 넣지 않는다.
 
 ## 검사 (CI와 같음)
 
@@ -18,6 +19,7 @@ python .claude/skills/pfd-flow-viewer/scripts/pfd_extract.py --help > /dev/null
 python .claude/skills/pfd-flow-viewer/scripts/build_viewer.py --strict .claude/skills/pfd-flow-viewer/examples/demo-steam.json dist/demo.html
 python apps/pfd-flow-viewer/check_build.py dist/app && node --check dist/app/app.js
 python -m pytest core/tests   # pip install -e "core[test]", (cd core/tests/parity && npm ci) 먼저
+python -m pytest apps/wow-gear-sim/tests && node --check apps/wow-gear-sim/static/app.js
 ```
 
 ## 지금 진행 중

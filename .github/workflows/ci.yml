@@ -58,3 +58,19 @@ jobs:
         working-directory: core/tests/parity
       - name: Parity tests
         run: python -m pytest core/tests -q
+
+  wow-gear-sim:
+    name: WoW gear sim (no network, no simc)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Tests
+        run: pip install pytest && python -m pytest apps/wow-gear-sim/tests -q
+      - name: Syntax-check page script
+        run: node --check apps/wow-gear-sim/static/app.js
